@@ -1,0 +1,29 @@
+{
+  "name": "Ring Topology",
+  "description": "Ethernet ring protection configuration",
+  "version": "1.0",
+  "base_config": {
+    "system_name": "IHUB-RING",
+    "ring_id": 1,
+    "ring_port0": "1/1/1",
+    "ring_port1": "1/1/2",
+    "control_vlan": 4094,
+    "ring_name": "RING-001"
+  },
+  "commands": [
+    "configure global",
+    "system name \"{system_name}\"",
+    "eth-ring {ring_id}",
+    "eth-ring {ring_id} description \"{ring_name}\"",
+    "eth-ring {ring_id} port0 interface {ring_port0}",
+    "eth-ring {ring_id} port1 interface {ring_port1}",
+    "eth-ring {ring_id} control-vlan {control_vlan}",
+    "eth-ring {ring_id} admin-state enable",
+    "commit",
+    "exit all"
+  ],
+  "validations": [
+    "show eth-ring",
+    "show eth-ring {ring_id} status"
+  ]
+}

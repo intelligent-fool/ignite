@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IGNITE - Device Turn-up Assistant</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="logo" onclick="showSection('home'); return false;" title="Go to Home">
+                    <i class="fas fa-fire"></i>
+                    <span>IGNITE</span>
+                </a>
+                <p class="tagline">Device Turn-up Assistant</p>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item" data-section="home" title="Home">
+                    <i class="fas fa-house"></i>
+                    <span>Home</span>
+                </li>
+                <li class="nav-item active" data-section="dashboard" title="Dashboard">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" data-section="prechecks" title="Prechecks">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Prechecks</span>
+                </li>
+                <li class="nav-item" data-section="factory-image" title="Software Management">
+                    <i class="fas fa-download"></i>
+                    <span>Software Mgmt</span>
+                </li>
+                <li class="nav-item" data-section="cto-config" title="CTO Configuration">
+                    <i class="fas fa-cogs"></i>
+                    <span>CTO Configuration</span>
+                </li>
+                <li class="nav-item" data-section="altiplano" title="Altiplano">
+                    <i class="fas fa-cloud"></i>
+                    <span>Altiplano</span>
+                </li>
+                <li class="nav-item" data-section="workflow" title="Full Workflow">
+                    <i class="fas fa-tasks"></i>
+                    <span>Full Workflow</span>
+                </li>
+                <li class="nav-item" data-section="jobs" title="Job History">
+                    <i class="fas fa-history"></i>
+                    <span>Job History</span>
+                </li>
+                <li class="nav-item" data-section="settings" title="Settings">
+                    <i class="fas fa-gear"></i>
+                    <span>Settings</span>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <p>v1.0.0</p>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">
+                        <i class="fas fa-sun" id="theme-icon-light"></i>
+                        <i class="fas fa-moon" id="theme-icon-dark"></i>
+                        <div class="theme-slider"></div>
+                    </div>
+                    <div class="status-indicator" id="server-status">
+                        <span class="status-dot"></span>
+                        <span>Checking...</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="content">
+                <!-- Home Section -->
+                <section id="home" class="section">
+                    <div class="home-container">
+                        <!-- Hero Banner with Gradient -->
+                        <div class="home-hero-banner">
+                            <div class="hero-particles">
+                                <div class="particle"></div>
+                                <div class="particle"></div>
+                                <div class="particle"></div>
+                                <div class="particle"></div>
+                                <div class="particle"></div>
+                            </div>
+                            <div class="hero-content">
+                                <div class="hero-badge">
+                                    <i class="fas fa-fire"></i>
+                                    <span>Nokia Automation Tool</span>
+                                </div>
+                                <h1 class="hero-title">
+                                    <span class="gradient-text">IGNITE</span>
+                                </h1>
+                                <p class="hero-acronym">
+                                    <span class="letter">I</span>ntelligent 
+                                    <span class="letter">G</span>ateway 
+                                    <span class="letter">N</span>etwork 
+                                    <span class="letter">I</span>nitialization & 
+                                    <span class="letter">T</span>urn-up 
+                                    <span class="letter">E</span>ngine
+                                </p>
+                                <p class="hero-tagline">Automating Nokia Lightspan device deployment with precision and speed</p>
+                                <div class="hero-buttons">
+                                    <button class="btn-hero-primary" onclick="showSection('dashboard')">
+                                        <i class="fas fa-rocket"></i> Get Started
+                                    </button>
+                                    <button class="btn-hero-secondary" onclick="showSection('workflow')">
+                                        <i class="fas fa-play-circle"></i> Run Full Workflow
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="hero-illustration">
+                                <div class="device-stack">
+                                    <div class="device device-1"><i class="fas fa-server"></i></div>
+                                    <div class="device device-2"><i class="fas fa-network-wired"></i></div>
+                                    <div class="device device-3"><i class="fas fa-microchip"></i></div>
+                                </div>
+                                <div class="connection-lines">
+                                    <svg viewBox="0 0 200 150">
+                                        <path class="animated-line" d="M20,75 Q100,20 180,75" />
+                                        <path class="animated-line delay-1" d="M20,75 Q100,130 180,75" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Workflow Timeline -->
+                        <div class="workflow-section">
+                            <div class="section-header">
+                                <span class="section-badge purple"><i class="fas fa-stream"></i></span>
+                                <h2>Turn-up Workflow</h2>
+                                <p>7 streamlined steps to device deployment</p>
+                            </div>
+                            <div class="workflow-timeline">
+                                <div class="timeline-track"></div>
+                                <div class="timeline-item" onclick="showSection('prechecks')">
+                                    <div class="timeline-dot green"></div>
+                                    <div class="timeline-card green">
+                                        <div class="card-number">01</div>
+                                        <i class="fas fa-clipboard-check"></i>
+                                        <h4>Prechecks</h4>
+                                        <p>Verify connectivity & SSH access</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item" onclick="showSection('factory-image')">
+                                    <div class="timeline-dot blue"></div>
+                                    <div class="timeline-card blue">
+                                        <div class="card-number">02</div>
+                                        <i class="fas fa-download"></i>
+                                        <h4>Software Mgmt</h4>
+                                        <p>Check & prepare device software</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item" onclick="showSection('cto-config')">
+                                    <div class="timeline-dot orange"></div>
+                                    <div class="timeline-card orange">
+                                        <div class="card-number">03</div>
+                                        <i class="fas fa-sliders-h"></i>
+                                        <h4>CTO Config</h4>
+                                        <p>Apply base configurations</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item" onclick="showSection('altiplano')">
+                                    <div class="timeline-dot pink"></div>
+                                    <div class="timeline-card pink">
+                                        <div class="card-number">04</div>
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <h4>Import Artifacts</h4>
+                                        <p>Extensions & blueprints</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item" onclick="showSection('altiplano')">
+                                    <div class="timeline-dot purple"></div>
+                                    <div class="timeline-card purple">
+                                        <div class="card-number">05</div>
+                                        <i class="fas fa-user-cog"></i>
+                                        <h4>Create Profiles</h4>
+                                        <p>NTP, Connector, OAM profiles</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item" onclick="showSection('altiplano')">
+                                    <div class="timeline-dot teal"></div>
+                                    <div class="timeline-card teal">
+                                        <div class="card-number">06</div>
+                                        <i class="fas fa-link"></i>
+                                        <h4>Associate</h4>
+                                        <p>Link profiles to intents</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item" onclick="showSection('altiplano')">
+                                    <div class="timeline-dot gold"></div>
+                                    <div class="timeline-card gold">
+                                        <div class="card-number">07</div>
+                                        <i class="fas fa-flag-checkered"></i>
+                                        <h4>Create Intents</h4>
+                                        <p>Device configuration intents</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stats Cards -->
+                        <div class="stats-section">
+                            <div class="stat-card gradient-green">
+                                <div class="stat-icon"><i class="fas fa-server"></i></div>
+                                <div class="stat-content">
+                                    <span class="stat-number">4</span>
+                                    <span class="stat-label">Device Families</span>
+                                </div>
+                                <div class="stat-detail">FX, MF, SF, DF</div>
+                            </div>
+                            <div class="stat-card gradient-blue">
+                                <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+                                <div class="stat-content">
+                                    <span class="stat-number">7</span>
+                                    <span class="stat-label">Workflow Steps</span>
+                                </div>
+                                <div class="stat-detail">Fully Automated</div>
+                            </div>
+                            <div class="stat-card gradient-purple">
+                                <div class="stat-icon"><i class="fas fa-user-shield"></i></div>
+                                <div class="stat-content">
+                                    <span class="stat-number">3</span>
+                                    <span class="stat-label">Profile Types</span>
+                                </div>
+                                <div class="stat-detail">NTP, Connector, OAM</div>
+                            </div>
+                            <div class="stat-card gradient-orange">
+                                <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                                <div class="stat-content">
+                                    <span class="stat-number">1</span>
+                                    <span class="stat-label">Click Deploy</span>
+                                </div>
+                                <div class="stat-detail">End-to-End</div>
+                            </div>
+                        </div>
+
+                        <!-- Feature Cards -->
+                        <div class="features-section">
+                            <div class="section-header">
+                                <span class="section-badge blue"><i class="fas fa-sparkles"></i></span>
+                                <h2>Why IGNITE?</h2>
+                                <p>Powerful features for network automation</p>
+                            </div>
+                            <div class="feature-cards-grid">
+                                <div class="feature-card-modern gradient-bg-1">
+                                    <div class="feature-icon-circle">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <h3>Intelligent Automation</h3>
+                                    <p>Smart workflows that adapt to device types and reduce manual errors</p>
+                                    <div class="feature-tag">AI-Powered</div>
+                                </div>
+                                <div class="feature-card-modern gradient-bg-2">
+                                    <div class="feature-icon-circle">
+                                        <i class="fas fa-cloud"></i>
+                                    </div>
+                                    <h3>Altiplano Integration</h3>
+                                    <p>Seamless connection with Nokia Altiplano Access Controller</p>
+                                    <div class="feature-tag">Cloud Ready</div>
+                                </div>
+                                <div class="feature-card-modern gradient-bg-3">
+                                    <div class="feature-icon-circle">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                    </div>
+                                    <h3>Real-time Progress</h3>
+                                    <p>Live monitoring and detailed logging of all operations</p>
+                                    <div class="feature-tag">Live Updates</div>
+                                </div>
+                                <div class="feature-card-modern gradient-bg-4">
+                                    <div class="feature-icon-circle">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <h3>Enterprise Ready</h3>
+                                    <p>Built for scale with job tracking and history management</p>
+                                    <div class="feature-tag">Production Grade</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="section active">
+                    <div class="welcome-card">
+                        <h2><i class="fas fa-fire"></i> Welcome to IGNITE</h2>
+                        <p><strong>I</strong>ntelligent <strong>G</strong>ateway <strong>N</strong>etwork <strong>I</strong>nitialization and <strong>T</strong>urn-up <strong>E</strong>ngine</p>
+                        <p class="description">Your comprehensive tool for automating device turn-up procedures</p>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-cards">
+                            <div class="action-card" data-action="prechecks">
+                                <i class="fas fa-check-circle"></i>
+                                <h4>Run Prechecks</h4>
+                                <p>Verify device reachability and accessibility</p>
+                            </div>
+                            <div class="action-card" data-action="factory-image">
+                                <i class="fas fa-download"></i>
+                                <h4>Software Management</h4>
+                                <p>Check current version, prepare initial software</p>
+                            </div>
+                            <div class="action-card" data-action="cto-config">
+                                <i class="fas fa-cogs"></i>
+                                <h4>Apply CTO Config</h4>
+                                <p>Configure based on topology</p>
+                            </div>
+                            <div class="action-card" data-action="workflow">
+                                <i class="fas fa-play-circle"></i>
+                                <h4>Full Workflow</h4>
+                                <p>Run complete turn-up procedure</p>
+                            </div>
+                            <div class="action-card" data-action="altiplano">
+                                <i class="fas fa-cloud"></i>
+                                <h4>Altiplano</h4>
+                                <p>Artifacts, Profiles & Intents</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <h4><i class="fas fa-info-circle"></i> Software Management</h4>
+                            <p>Check current software on device, then choose to continue with it or prepare with a different version. Target upgrades are handled by Altiplano.</p>
+                        </div>
+                        <div class="info-card">
+                            <h4><i class="fas fa-puzzle-piece"></i> What are Artifacts?</h4>
+                            <p>Device-extensions and blueprints from the SW package that ensure successful device configuration and Access Controller synchronization.</p>
+                        </div>
+                        <div class="info-card">
+                            <h4><i class="fas fa-lightbulb"></i> What are Intents?</h4>
+                            <p>Intent Types provide expressive model and operational control with device-specific abstractions for flexible configuration.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Prechecks Section -->
+                <section id="prechecks" class="section">
+                    <div class="section-card">
+                        <h2><i class="fas fa-check-circle"></i> Device Prechecks</h2>
+                        <p class="section-description">Verify device reachability and accessibility before turn-up</p>
+
+                        <form id="precheck-form" class="form">
+                            <div class="form-group">
+                                <label for="precheck-device-ip">Device IP Address *</label>
+                                <input type="text" id="precheck-device-ip" placeholder="e.g., 192.168.1.100" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="precheck-username">Username *</label>
+                                    <input type="text" id="precheck-username" placeholder="SSH username" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="precheck-password">Password *</label>
+                                    <input type="password" id="precheck-password" placeholder="SSH password" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="precheck-port">SSH Port</label>
+                                <input type="number" id="precheck-port" value="22" placeholder="22">
+                            </div>
+
+                            <!-- GICI Configuration (Optional) -->
+                            <div class="collapsible-section">
+                                <div class="collapsible-header" onclick="toggleGiciSection()">
+                                    <i class="fas fa-terminal"></i>
+                                    <span>GICI Debug Console (Optional - for fallback debugging)</span>
+                                    <i class="fas fa-chevron-down collapsible-icon"></i>
+                                </div>
+                                <div id="gici-config-section" class="collapsible-content hidden">
+                                    <div class="info-box">
+                                        <i class="fas fa-info-circle"></i>
+                                        <p>Configure GICI console for fallback debugging when device is not reachable. Core0 consoles access Linux shell (check builds), Core1 consoles access IHUB CLI (check management config).</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>
+                                            <input type="checkbox" id="gici-enabled"> Enable GICI Fallback
+                                        </label>
+                                    </div>
+                                    <div id="gici-fields" class="hidden">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="gici-console-type">Console Type *</label>
+                                                <select id="gici-console-type">
+                                                    <option value="telnet">Telnet (Terminal Server)</option>
+                                                    <option value="rpi">RPI (Raspberry Pi)</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="gici-type">GICI Type *</label>
+                                                <select id="gici-type">
+                                                    <option value="nt-a-core0">NT-A Core0 (Linux)</option>
+                                                    <option value="nt-a-core1">NT-A Core1 (IHUB CLI)</option>
+                                                    <option value="nt-b-core0">NT-B Core0 (Linux)</option>
+                                                    <option value="nt-b-core1">NT-B Core1 (IHUB CLI)</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="gici-server-ip">Terminal Server IP *</label>
+                                                <input type="text" id="gici-server-ip" placeholder="e.g., 135.249.59.221">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="gici-server-port">Port / Line Number *</label>
+                                                <input type="number" id="gici-server-port" value="23" placeholder="23 for telnet, line# for RPI">
+                                            </div>
+                                        </div>
+                                        <div id="gici-telnet-fields">
+                                            <div class="form-group">
+                                                <label for="gici-line-number">Connect Line Number (for Telnet)</label>
+                                                <input type="number" id="gici-line-number" value="2" placeholder="e.g., 2 for core1, 3 for core0">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="gici-ts-username">Terminal Server Username</label>
+                                                <input type="text" id="gici-ts-username" value="admin" placeholder="admin">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="gici-ts-password">Terminal Server Password</label>
+                                                <input type="password" id="gici-ts-password" value="FNBBNchenn@!" placeholder="FNBBNchenn@!">
+                                            </div>
+                                        </div>
+                                        <div class="form-actions gici-actions">
+                                            <button type="button" class="btn btn-info" onclick="runGiciComprehensiveDebug()">
+                                                <i class="fas fa-bug"></i> Run Debug
+                                            </button>
+                                            <button type="button" class="btn btn-secondary" onclick="listGiciDebugSessions()">
+                                                <i class="fas fa-history"></i> View Past Sessions
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="runReachabilityCheck()">
+                                    <i class="fas fa-wifi"></i> Check Reachability Only
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-play"></i> Run Full Prechecks
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="precheck-results" class="results-panel hidden">
+                            <h3>Results</h3>
+                            <div class="results-content"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Factory Image Section -->
+                <section id="factory-image" class="section">
+                    <div class="section-card">
+                        <h2><i class="fas fa-download"></i> Software Management</h2>
+                        <p class="section-description">Check current software version and prepare the device for onboarding</p>
+
+                        <div class="info-box">
+                            <i class="fas fa-info-circle"></i>
+                            <p><strong>Workflow:</strong> Check current software version → Choose to continue with it or prepare with a different version → If using Altiplano, target upgrades are handled there; otherwise, manually upgrade here.</p>
+                        </div>
+
+                        <!-- Step 1: Device Connection -->
+                        <div class="workflow-step">
+                            <h3><span class="step-number">1</span> Device Connection</h3>
+                            <form id="image-check-form" class="form">
+                                <div class="form-group">
+                                    <label for="fi-device-ip">Device IP Address *</label>
+                                    <input type="text" id="fi-device-ip" placeholder="e.g., 192.168.1.100" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="fi-username">Username</label>
+                                        <input type="text" id="fi-username" value="admin" placeholder="SSH username">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="fi-password">Password</label>
+                                        <input type="password" id="fi-password" value="admin" placeholder="SSH password">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fi-port">IHUB Port (Core-1)</label>
+                                    <input type="number" id="fi-port" value="922" placeholder="922">
+                                    <small>Port 922 for IHUB MD-CLI session</small>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-secondary">
+                                        <i class="fas fa-search"></i> Check Current Image
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Current Image Status -->
+                            <div id="current-image-status" class="status-panel hidden">
+                                <h4>Current Image Status</h4>
+                                <div class="status-content">
+                                    <div class="status-item">
+                                        <span class="label">Built By:</span>
+                                        <span id="image-builder" class="value">--</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span class="label">Build Date:</span>
+                                        <span id="image-build-date" class="value">--</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span class="label">BB Status:</span>
+                                        <span id="bb-status" class="value badge">--</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span class="label">Active Image:</span>
+                                        <span id="active-image-path" class="value">--</span>
+                                    </div>
+                                </div>
+                                <div id="bb-warning" class="warning-box hidden">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <p><strong>Warning:</strong> BB (Black Build) image detected! This is a pre-release/internal build. Steps to convert to mainstream can be done later.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Initial Software Preparation -->
+                        <div class="workflow-step" id="source-image-step">
+                            <h3><span class="step-number">2</span> Initial Software Preparation</h3>
+                            <p class="step-description">Choose whether to proceed with the device's current software or prepare it with a different version for testing.</p>
+                            <div class="form-group">
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="source-image-choice" value="current" checked>
+                                        <span class="radio-label">Continue with current software version</span>
+                                        <small>Proceed to onboarding with the existing software on the device</small>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="source-image-choice" value="download">
+                                        <span class="radio-label">Prepare with a different software version</span>
+                                        <small>Download, activate, and commit a specific version before onboarding</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div id="source-image-url-group" class="form-group hidden">
+                                <label for="fi-source-url">Software Download URL</label>
+                                <input type="text" id="fi-source-url" placeholder="http://server/path/to/software_build">
+                                <small>URL to download the software package for initial preparation</small>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Device Management & Target Software -->
+                        <div class="workflow-step" id="target-image-step">
+                            <h3><span class="step-number">3</span> Target Software (Optional)</h3>
+                            <p class="step-description">If using Altiplano, software upgrades/downgrades are handled through the Altiplano GUI. Manual upgrade is only needed without Altiplano.</p>
+                            
+                            <!-- Altiplano Management Toggle -->
+                            <div class="form-group">
+                                <label class="toggle-label">
+                                    <span class="toggle-text">Will you use Altiplano for device management?</span>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="use-altiplano-toggle" checked>
+                                        <span class="toggle-slider"></span>
+                                    </div>
+                                    <span id="altiplano-toggle-status" class="toggle-status">Yes</span>
+                                </label>
+                            </div>
+                            
+                            <!-- Altiplano Info (shown when toggle is ON) -->
+                            <div id="altiplano-upgrade-info" class="info-box info-box-success">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <div>
+                                    <strong>Altiplano handles software upgrades</strong>
+                                    <p>After onboarding, use Altiplano GUI to upgrade/downgrade the device to your target software version. No manual software operations needed here.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Manual Target Software (shown when toggle is OFF) -->
+                            <div id="manual-target-software" class="hidden">
+                                <div class="info-box info-box-warning">
+                                    <i class="fas fa-tools"></i>
+                                    <div>
+                                        <strong>Manual Software Management</strong>
+                                        <p>Without Altiplano, you can manually upgrade/downgrade the device using NETCONF (port 832) or CLI macros (port 940).</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <div class="radio-group">
+                                        <label class="radio-option">
+                                            <input type="radio" name="target-image-choice" value="skip" checked>
+                                            <span class="radio-label">Skip target software upgrade</span>
+                                            <small>Proceed without upgrading to a different version</small>
+                                        </label>
+                                        <label class="radio-option">
+                                            <input type="radio" name="target-image-choice" value="download">
+                                            <span class="radio-label">Upgrade/Downgrade to target version</span>
+                                            <small>Download, activate, and commit target software via NETCONF/CLI</small>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="software-download-fields" class="hidden">
+                                <div class="form-group">
+                                    <label for="sw-build-url">Target Build URL *</label>
+                                    <input type="text" id="sw-build-url" placeholder="http://10.99.81.58/official_moswa_build/FANT-M/2503.046/SW/L6GQEB2503.046">
+                                    <small>HTTP/HTTPS/FTP URL to download target software from</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sw-name">Target Software Name (Revision) *</label>
+                                    <input type="text" id="sw-name" placeholder="e.g., L6GQAH62.599 or 2503.046">
+                                    <small>Name/version of the target software revision</small>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="sw-default-datastore">Default Datastore</label>
+                                        <select id="sw-default-datastore">
+                                            <option value="true" selected>True (Clean config DB)</option>
+                                            <option value="false">False (Keep config)</option>
+                                        </select>
+                                        <small>Reset configuration on activation</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sw-verify-enable">Verify Enable</label>
+                                        <select id="sw-verify-enable">
+                                            <option value="false" selected>False</option>
+                                            <option value="true">True (Verify after download)</option>
+                                        </select>
+                                        <small>Verify software signature</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-box info-box-small">
+                                    <i class="fas fa-network-wired"></i>
+                                    <div>
+                                        <strong>Connection Method:</strong>
+                                        <span id="sw-connection-method">Checking available ports...</span>
+                                        <button type="button" id="check-ports-btn" class="btn btn-small">
+                                            <i class="fas fa-sync"></i> Check Ports
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            </div> <!-- End manual-target-software -->
+                        </div>
+
+                        <!-- Step 4: Connection Credentials -->
+                        <div class="workflow-step" id="ftp-credentials-step">
+                            <h3><span class="step-number">4</span> Connection Credentials</h3>
+                            <p class="step-description" style="margin-bottom: 15px; font-size: 0.9rem; color: var(--text-secondary);">
+                                Configure credentials for connecting to the device. NETCONF (port 832) is preferred; CLI Macros (port 940) is fallback.
+                            </p>
+                            
+                            <!-- NETCONF Credentials (Port 832) -->
+                            <div class="credential-section">
+                                <h4 style="margin-bottom: 10px; font-size: 0.95rem; color: var(--primary-color);">
+                                    <i class="fas fa-network-wired"></i> NETCONF - Port 832 (shelf-ne)
+                                </h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="netconf-username">Username</label>
+                                        <input type="text" id="netconf-username" value="admin" placeholder="admin">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="netconf-password">Password</label>
+                                        <input type="password" id="netconf-password" value="admin" placeholder="admin">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="netconf-password2">2nd Password (optional)</label>
+                                        <input type="password" id="netconf-password2" placeholder="If required">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- CLI/Macros Credentials (Port 940) -->
+                            <div class="credential-section" style="margin-top: 20px;">
+                                <h4 style="margin-bottom: 10px; font-size: 0.95rem; color: var(--secondary-color);">
+                                    <i class="fas fa-terminal"></i> CLI/Macros - Port 940 (shelf-ne CLI) - Fallback
+                                </h4>
+                                <p class="credential-hint" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+                                    <strong>cli_user</strong> → commands via macros &nbsp;|&nbsp; <strong>techsupport</strong> → commands via CLI
+                                </p>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="cli-username">Username</label>
+                                        <input type="text" id="cli-username" value="cli_user" placeholder="cli_user or techsupport">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cli-password">Password</label>
+                                        <input type="password" id="cli-password" value="cli_user" placeholder="password">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cli-password2">2nd Password (optional)</label>
+                                        <input type="password" id="cli-password2" placeholder="If required">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-box-small" style="margin-top: 15px;">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Port 832 (shelf-ne NETCONF) is the primary method. Port 940 (shelf-ne CLI) is used as fallback if available.</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="form-actions workflow-actions">
+                            <button type="button" id="run-image-workflow-btn" class="btn btn-primary">
+                                <i class="fas fa-play"></i> Run Image Workflow
+                            </button>
+                            <button type="button" id="skip-to-altiplano-btn" class="btn btn-secondary">
+                                <i class="fas fa-forward"></i> Skip to Altiplano
+                            </button>
+                        </div>
+
+                        <div id="factory-image-results" class="results-panel hidden">
+                            <h3>Workflow Results</h3>
+                            <div class="results-content"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CTO Configuration Section -->
+                <section id="cto-config" class="section">
+                    <div class="section-card">
+                        <h2><i class="fas fa-cogs"></i> CTO Configuration</h2>
+                        <p class="section-description">Apply Config-To-Order configuration based on deployment topology (Primary DUT)</p>
+
+                        <form id="cto-form" class="form">
+                            <!-- Device Connection -->
+                            <fieldset class="form-fieldset">
+                                <legend><i class="fas fa-plug"></i> Device Connection</legend>
+                                <div class="form-group">
+                                    <label for="cto-device-ip">Device IP Address *</label>
+                                    <input type="text" id="cto-device-ip" placeholder="e.g., 135.249.102.245" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="cto-username">Username *</label>
+                                        <input type="text" id="cto-username" placeholder="SSH username" value="admin" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cto-password">Password *</label>
+                                        <input type="password" id="cto-password" placeholder="SSH password" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cto-port">SSH Port</label>
+                                        <input type="number" id="cto-port" value="922" min="1" max="65535">
+                                        <small class="form-hint">Default: 922 (ihub-ne)</small>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Topology Selection -->
+                            <fieldset class="form-fieldset">
+                                <legend><i class="fas fa-network-wired"></i> Topology Selection</legend>
+                                <div class="form-group">
+                                    <label for="cto-topology">Deployment Topology *</label>
+                                    <select id="cto-topology" required>
+                                        <option value="">Select topology...</option>
+                                        <optgroup label="Out-of-Band (OOB)">
+                                            <option value="oob_mgmt">OOB Management (Direct via 1/2/1)</option>
+                                        </optgroup>
+                                        <optgroup label="Inband (via Secondary DUT)">
+                                            <option value="inband_uplink_port">Inband Uplink Port (Single Port)</option>
+                                            <option value="inband_uplink_lag">Inband Uplink LAG (Link Aggregation)</option>
+                                            <option value="inband_rstp">Inband RSTP (Rapid Spanning Tree)</option>
+                                            <option value="inband_mstp">Inband MSTP (Multiple Spanning Tree)</option>
+                                            <option value="inband_erps">Inband ERPS (Ethernet Ring Protection)</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                                <div id="topology-description" class="info-box hidden">
+                                    <i class="fas fa-info-circle"></i>
+                                    <p id="topology-desc-text"></p>
+                                </div>
+                            </fieldset>
+
+                            <!-- Dynamic Topology Parameters -->
+                            <fieldset id="topology-params-fieldset" class="form-fieldset hidden">
+                                <legend><i class="fas fa-sliders-h"></i> Topology Parameters</legend>
+                                
+                                <!-- Port Configuration (shown for inband topologies) -->
+                                <div id="port-config-section" class="param-section hidden">
+                                    <h4><i class="fas fa-ethernet"></i> Port Configuration</h4>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="cto-connector-port-1">Connector Port 1 *</label>
+                                            <input type="text" id="cto-connector-port-1" placeholder="e.g., 1/1/c1">
+                                            <small class="form-hint">Connector port ID of first interconnection port</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cto-port-1">Member Port 1 *</label>
+                                            <input type="text" id="cto-port-1" placeholder="e.g., 1/1/c1/3">
+                                            <small class="form-hint">Member port ID for uplink</small>
+                                        </div>
+                                    </div>
+                                    <div id="second-port-row" class="form-row hidden">
+                                        <div class="form-group">
+                                            <label for="cto-connector-port-2">Connector Port 2 *</label>
+                                            <input type="text" id="cto-connector-port-2" placeholder="e.g., 1/3/c1">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cto-port-2">Member Port 2 *</label>
+                                            <input type="text" id="cto-port-2" placeholder="e.g., 1/3/c1/3">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cto-breakout">Connector Breakout *</label>
+                                        <select id="cto-breakout">
+                                            <option value="c4-10g">c4-10g (4x10G)</option>
+                                            <option value="c1-40g">c1-40g (1x40G)</option>
+                                            <option value="c4-25g">c4-25g (4x25G)</option>
+                                            <option value="c1-100g">c1-100g (1x100G)</option>
+                                            <option value="c1-10g">c1-10g (1x10G)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- LAG Configuration (shown for LAG topology) -->
+                                <div id="lag-config-section" class="param-section hidden">
+                                    <h4><i class="fas fa-link"></i> LAG Configuration</h4>
+                                    <div class="form-group">
+                                        <label for="cto-lag-id">LAG ID *</label>
+                                        <input type="number" id="cto-lag-id" value="10" min="1" max="128">
+                                    </div>
+                                </div>
+
+                                <!-- STP/RSTP/MSTP Configuration -->
+                                <div id="stp-config-section" class="param-section hidden">
+                                    <h4><i class="fas fa-sitemap"></i> STP Configuration</h4>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="cto-control-vpls-name">Control VPLS Name *</label>
+                                            <input type="text" id="cto-control-vpls-name" value="mvpls" placeholder="e.g., mvpls">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cto-control-vpls-id">Control VPLS Service ID *</label>
+                                            <input type="number" id="cto-control-vpls-id" value="300" min="1">
+                                        </div>
+                                    </div>
+                                    <div id="mstp-params" class="hidden">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="cto-mst-instance">MST Instance</label>
+                                                <input type="number" id="cto-mst-instance" value="1" min="1">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="cto-mst-path-cost">MST Path Cost</label>
+                                                <input type="number" id="cto-mst-path-cost" value="10" min="1">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="cto-mst-priority">MST Port Priority</label>
+                                                <input type="number" id="cto-mst-priority" value="128" min="0" max="255">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ERPS Configuration -->
+                                <div id="erps-config-section" class="param-section hidden">
+                                    <h4><i class="fas fa-ring"></i> ERPS Configuration</h4>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="cto-eth-ring-id">Ethernet Ring ID *</label>
+                                            <input type="number" id="cto-eth-ring-id" value="10" min="1">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cto-rpl-node">RPL Node Type</label>
+                                            <select id="cto-rpl-node">
+                                                <option value="none">None</option>
+                                                <option value="owner">Owner</option>
+                                                <option value="neighbor">Neighbor</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="cto-raps-vlan">R-APS VLAN ID *</label>
+                                            <input type="number" id="cto-raps-vlan" value="200" min="1" max="4094">
+                                            <small class="form-hint">Control VLAN for ERPS R-APS packets</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cto-control-vpls-name-erps">Control VPLS Name *</label>
+                                            <input type="text" id="cto-control-vpls-name-erps" value="200" placeholder="e.g., 200">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="cto-mep-id-a">MEP ID Path A</label>
+                                            <input type="number" id="cto-mep-id-a" value="100" min="1">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cto-mep-id-b">MEP ID Path B</label>
+                                            <input type="number" id="cto-mep-id-b" value="200" min="1">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="cto-remote-mep-a">Remote MEP Path A</label>
+                                            <input type="number" id="cto-remote-mep-a" value="300" min="1">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cto-remote-mep-b">Remote MEP Path B</label>
+                                            <input type="number" id="cto-remote-mep-b" value="400" min="1">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Management Interface Configuration (common to all) -->
+                                <div id="mgmt-config-section" class="param-section">
+                                    <h4><i class="fas fa-server"></i> Management Interface</h4>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="cto-mgmt-interface-name">Interface Name *</label>
+                                            <input type="text" id="cto-mgmt-interface-name" value="inband-mgmt-itf" placeholder="e.g., inband-mgmt-itf">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cto-mgmt-ip">Interface IP Address *</label>
+                                            <input type="text" id="cto-mgmt-ip" placeholder="e.g., 135.249.102.245">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cto-prefix-length">Prefix Length *</label>
+                                            <input type="number" id="cto-prefix-length" value="24" min="1" max="32">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="cto-mgmt-vlan">Management VLAN ID *</label>
+                                            <input type="number" id="cto-mgmt-vlan" value="100" min="1" max="4094">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cto-mgmt-service-name">VPLS Service Name *</label>
+                                            <input type="text" id="cto-mgmt-service-name" value="100" placeholder="e.g., 100">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Static Route Configuration -->
+                                <div id="route-config-section" class="param-section">
+                                    <h4><i class="fas fa-route"></i> Routing Configuration</h4>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="cto-static-route">Static Route *</label>
+                                            <input type="text" id="cto-static-route" value="0.0.0.0/0" placeholder="e.g., 0.0.0.0/0">
+                                            <small class="form-hint">Destination network/prefix</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cto-gateway-ip">Gateway IP *</label>
+                                            <input type="text" id="cto-gateway-ip" placeholder="e.g., 135.249.102.1">
+                                            <small class="form-hint">Next-hop for management</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Preview Section -->
+                            <div id="cto-preview-section" class="hidden">
+                                <h4><i class="fas fa-code"></i> Configuration Preview</h4>
+                                <button type="button" id="cto-preview-btn" class="btn btn-secondary btn-sm">
+                                    <i class="fas fa-eye"></i> Preview Commands
+                                </button>
+                                <div id="cto-preview-container" class="hidden">
+                                    <small class="form-hint"><i class="fas fa-edit"></i> You can edit the commands below before applying</small>
+                                    <textarea id="cto-preview-commands" class="command-preview-edit" rows="20" spellcheck="false"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-play"></i> Apply Configuration
+                                </button>
+                                <button type="button" id="cto-dry-run-btn" class="btn btn-secondary">
+                                    <i class="fas fa-vial"></i> Dry Run (Preview Only)
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="cto-results" class="results-panel hidden">
+                            <h3>Results</h3>
+                            <div class="results-content"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Altiplano Section -->
+                <section id="altiplano" class="section">
+                    <div class="section-card">
+                        <h2><i class="fas fa-cloud"></i> Altiplano Operations</h2>
+                        <p class="section-description">Network Management System automation for device provisioning and artifact management</p>
+
+                        <div class="tabs">
+                            <button class="tab-btn active" data-tab="download-artifacts">Download Artifacts</button>
+                            <button class="tab-btn" data-tab="software-packages">Software Packages</button>
+                            <button class="tab-btn" data-tab="import-altiplano">Import to Altiplano</button>
+                            <button class="tab-btn" data-tab="intents">Intent & Profile</button>
+                            <button class="tab-btn" data-tab="upgrade">Software Upgrade</button>
+                        </div>
+
+                        <!-- Download Artifacts Tab (Combined Device Extensions + Blueprints) -->
+                        <div id="download-artifacts-tab" class="tab-content active">
+                            <div class="info-box">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <p>Download device extensions (shelf-ne and ihub-ne) and blueprints required for device onboarding in Altiplano from Nokia Artifactory.</p>
+                            </div>
+
+                            <form id="download-artifacts-form" class="form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="ext-device-type">Device Type *</label>
+                                        <select id="ext-device-type" required>
+                                            <option value="">Select device type...</option>
+                                            <optgroup label="FX Family">
+                                                <option value="FANT-F">FANT-F</option>
+                                                <option value="FANT-G">FANT-G</option>
+                                                <option value="FANT-H">FANT-H</option>
+                                                <option value="FANT-M">FANT-M</option>
+                                            </optgroup>
+                                            <optgroup label="MF Family">
+                                                <option value="LANT-A">LANT-A</option>
+                                                <option value="LBNT-A">LBNT-A</option>
+                                                <option value="LMNT-A">LMNT-A</option>
+                                                <option value="LMNT-B">LMNT-B</option>
+                                                <option value="LMNT-C">LMNT-C</option>
+                                                <option value="LMNT-D">LMNT-D</option>
+                                            </optgroup>
+                                            <optgroup label="SF Family">
+                                                <option value="SFMB-A">SFMB-A</option>
+                                                <option value="SFMB-B">SFMB-B</option>
+                                            </optgroup>
+                                            <optgroup label="DF Family">
+                                                <option value="DFMB-C">DFMB-C</option>
+                                            </optgroup>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="ext-shelf-type">Shelf Type *</label>
+                                        <select id="ext-shelf-type" required>
+                                            <option value="">Select shelf type...</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="ext-sw-version">Software Version *</label>
+                                        <input type="text" id="ext-sw-version" placeholder="e.g., 24.9, 26.3" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Select Artifacts to Download</label>
+                                        <div class="checkbox-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="ext-shelf-ne" checked> Shelf-NE Extension
+                                            </label>
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="ext-ihub-ne" checked> IHUB-NE Extension
+                                            </label>
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="ext-blueprint" checked> Blueprint
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="bp-ap-version">Altiplano Version (for Blueprint)</label>
+                                        <select id="bp-ap-version">
+                                            <option value="">Latest REL (auto-select)</option>
+                                        </select>
+                                        <small>Click "Load Versions" to see available options</small>
+                                    </div>
+                                    <div class="form-group" style="display: flex; align-items: flex-end;">
+                                        <button type="button" class="btn btn-secondary" id="bp-load-versions-btn">
+                                            <i class="fas fa-sync"></i> Load Versions
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ext-download-path">Download Path (optional)</label>
+                                    <input type="text" id="ext-download-path" placeholder="Leave empty for default: ./artifacts">
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary" id="ext-get-urls-btn">
+                                        <i class="fas fa-link"></i> Get URLs
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-download"></i> Download Selected Artifacts
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div id="ext-urls-panel" class="info-panel hidden">
+                                <h4><i class="fas fa-link"></i> Artifact URLs</h4>
+                                <div class="url-list" id="ext-urls-list"></div>
+                            </div>
+
+                            <div id="artifacts-results" class="results-panel hidden">
+                                <h3><i class="fas fa-check-circle"></i> Download Results</h3>
+                                <div class="results-content"></div>
+                            </div>
+                        </div>
+
+                        <!-- Software Packages Tab (ESAM FTP Download) -->
+                        <div id="software-packages-tab" class="tab-content">
+                            <div class="info-box">
+                                <i class="fas fa-box"></i>
+                                <p>Download software packages (Lightspan .tar files) from Nokia ESAM FTP server. These packages are used for device software upgrades via Altiplano.</p>
+                            </div>
+
+                            <form id="software-packages-form" class="form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="esam-device-type">Device Type *</label>
+                                        <select id="esam-device-type" required>
+                                            <option value="">Select device type...</option>
+                                            <optgroup label="FX Family">
+                                                <option value="FANT-F" data-family="fx">FANT-F</option>
+                                                <option value="FANT-G" data-family="fx">FANT-G</option>
+                                                <option value="FANT-H" data-family="fx">FANT-H</option>
+                                                <option value="FANT-M" data-family="fx">FANT-M</option>
+                                            </optgroup>
+                                            <optgroup label="MF Family">
+                                                <option value="LANT-A" data-family="mf">LANT-A</option>
+                                                <option value="LBNT-A" data-family="mf">LBNT-A</option>
+                                                <option value="LMNT-A" data-family="mf">LMNT-A</option>
+                                                <option value="LMNT-B" data-family="mf">LMNT-B</option>
+                                                <option value="LMNT-C" data-family="mf">LMNT-C</option>
+                                                <option value="LMNT-D" data-family="mf">LMNT-D</option>
+                                            </optgroup>
+                                            <optgroup label="SF Family">
+                                                <option value="SFMB-A" data-family="sf">SFMB-A</option>
+                                                <option value="SFMB-B" data-family="sf">SFMB-B</option>
+                                            </optgroup>
+                                            <optgroup label="DF Family">
+                                                <option value="DFMB-C" data-family="df">DFMB-C</option>
+                                            </optgroup>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="esam-target-version">Target Release *</label>
+                                        <select id="esam-target-version" required>
+                                            <option value="">Select target release...</option>
+                                            <option value="26.6">26.6</option>
+                                            <option value="26.3">26.3</option>
+                                            <option value="25.12">25.12</option>
+                                            <option value="25.9">25.9</option>
+                                            <option value="25.6">25.6</option>
+                                            <option value="25.3">25.3</option>
+                                            <option value="24.12">24.12</option>
+                                            <option value="24.9">24.9</option>
+                                            <option value="24.6">24.6</option>
+                                            <option value="24.3">24.3</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="esam-include-daily" checked> Include DAILY builds
+                                    </label>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-primary" id="esam-search-btn">
+                                        <i class="fas fa-search"></i> Search Packages
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Package List -->
+                            <div id="esam-packages-panel" class="info-panel hidden">
+                                <h4><i class="fas fa-list"></i> Available Packages</h4>
+                                <p class="text-muted" id="esam-packages-count">Select a package to download</p>
+                                <div id="esam-packages-list" class="package-select-list">
+                                    <!-- Package items will be populated here -->
+                                </div>
+                                <div class="form-actions" style="margin-top: 15px;">
+                                    <button type="button" class="btn btn-success" id="esam-download-btn" disabled>
+                                        <i class="fas fa-download"></i> Download Selected Package
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Download Progress -->
+                            <div id="esam-download-progress" class="progress-panel hidden">
+                                <h4><i class="fas fa-spinner fa-spin"></i> Downloading...</h4>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" id="esam-progress-bar" style="width: 0%"></div>
+                                </div>
+                                <p class="progress-text" id="esam-progress-text">Starting download...</p>
+                            </div>
+
+                            <!-- Download Results -->
+                            <div id="esam-results" class="results-panel hidden">
+                                <h3><i class="fas fa-check-circle"></i> Download Complete</h3>
+                                <div class="results-content"></div>
+                                <div class="form-actions" style="margin-top: 20px;">
+                                    <button type="button" class="btn btn-primary" id="esam-upload-altiplano-btn">
+                                        <i class="fas fa-cloud-upload-alt"></i> Upload to Altiplano
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Upload to Altiplano Panel -->
+                            <div id="esam-upload-panel" class="info-panel hidden">
+                                <h4><i class="fas fa-cloud-upload-alt"></i> Upload Software to Altiplano</h4>
+                                <form id="esam-upload-form" class="form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="esam-alt-url">Altiplano URL *</label>
+                                            <input type="text" id="esam-alt-url" placeholder="https://10.131.211.24" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="esam-alt-username">Username *</label>
+                                            <input type="text" id="esam-alt-username" placeholder="admin" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="esam-alt-password">Password *</label>
+                                            <input type="password" id="esam-alt-password" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="esam-package-name">Multi-Board Package Name (optional)</label>
+                                        <input type="text" id="esam-package-name" placeholder="Auto-generated if empty">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="esam-create-multiboard" checked> Create Multi-Board Package
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="esam-headless"> Run in headless mode (no visible browser)
+                                        </label>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary" id="esam-cancel-upload-btn">
+                                            <i class="fas fa-times"></i> Cancel
+                                        </button>
+                                        <button type="button" class="btn btn-primary" id="esam-start-upload-btn">
+                                            <i class="fas fa-upload"></i> Start Upload
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                            
+                            <!-- Upload Progress -->
+                            <div id="esam-upload-progress" class="progress-panel hidden">
+                                <h4><i class="fas fa-spinner fa-spin"></i> Uploading to Altiplano...</h4>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" id="esam-upload-bar" style="width: 0%"></div>
+                                </div>
+                                <p class="progress-text" id="esam-upload-text">Starting upload...</p>
+                            </div>
+                            
+                            <!-- Upload Results -->
+                            <div id="esam-upload-results" class="results-panel hidden">
+                                <h3><i class="fas fa-check-circle"></i> Upload Complete</h3>
+                                <div class="results-content"></div>
+                            </div>
+                        </div>
+
+                        <!-- Import to Altiplano Tab -->
+                        <div id="import-altiplano-tab" class="tab-content">
+                            
+                            <!-- Section 1: Device Extensions & Blueprints -->
+                            <div class="import-section" style="margin-bottom: 30px; border: 1px solid var(--border); border-radius: 8px; padding: 20px;">
+                                <h4 style="margin-top: 0; color: var(--primary);"><i class="fas fa-puzzle-piece"></i> Device Extensions & Blueprints</h4>
+                                <div class="info-box" style="margin-bottom: 15px;">
+                                    <i class="fas fa-info-circle"></i>
+                                    <p>Import device extensions (.zip) and blueprints to the Extensions page. These contain device capabilities for configuration synchronization.</p>
+                                </div>
+                                
+                                <form id="import-extensions-form" class="form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="ext-import-alt-url">Altiplano URL *</label>
+                                            <input type="text" id="ext-import-alt-url" placeholder="https://10.131.211.24/nokia-altiplano-ac/" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="ext-import-username">Username *</label>
+                                            <input type="text" id="ext-import-username" placeholder="admin" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="ext-import-password">Password *</label>
+                                            <input type="password" id="ext-import-password" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Downloaded Extensions & Blueprints</label>
+                                        <div id="extensions-artifacts-list" class="artifact-select-list" style="max-height: 200px; overflow-y: auto; border: 1px solid var(--border); border-radius: 4px; padding: 10px;">
+                                            <p class="text-muted">No extensions or blueprints downloaded yet.</p>
+                                        </div>
+                                        <button type="button" class="btn btn-secondary btn-sm" id="refresh-extensions-btn" style="margin-top: 10px;">
+                                            <i class="fas fa-sync"></i> Refresh
+                                        </button>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="ext-import-headless"> Run in headless mode
+                                        </label>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-primary" id="import-extensions-btn">
+                                            <i class="fas fa-upload"></i> Import Extensions & Blueprints
+                                        </button>
+                                    </div>
+                                </form>
+                                
+                                <div id="ext-import-progress" class="progress-panel hidden" style="margin-top: 15px;">
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" id="ext-import-progress-bar" style="width: 0%"></div>
+                                    </div>
+                                    <p id="ext-import-progress-text" class="text-muted">Initializing...</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Section 2: Software Packages -->
+                            <div class="import-section" style="border: 1px solid var(--border); border-radius: 8px; padding: 20px;">
+                                <h4 style="margin-top: 0; color: var(--success-color);"><i class="fas fa-box"></i> Software Packages</h4>
+                                <div class="info-box" style="margin-bottom: 15px;">
+                                    <i class="fas fa-info-circle"></i>
+                                    <p>Import software packages (.tar) to the Device Software page. Creates a multi-board package for device upgrades.</p>
+                                </div>
+                                
+                                <form id="import-software-form" class="form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="sw-import-alt-url">Altiplano URL *</label>
+                                            <input type="text" id="sw-import-alt-url" placeholder="https://10.131.211.24/nokia-altiplano-ac/" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="sw-import-username">Username *</label>
+                                            <input type="text" id="sw-import-username" placeholder="admin" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="sw-import-password">Password *</label>
+                                            <input type="password" id="sw-import-password" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Downloaded Software Packages</label>
+                                        <div id="software-artifacts-list" class="artifact-select-list" style="max-height: 200px; overflow-y: auto; border: 1px solid var(--border); border-radius: 4px; padding: 10px;">
+                                            <p class="text-muted">No software packages downloaded yet.</p>
+                                        </div>
+                                        <button type="button" class="btn btn-secondary btn-sm" id="refresh-software-btn" style="margin-top: 10px;">
+                                            <i class="fas fa-sync"></i> Refresh
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="sw-package-name">Multi-Board Package Name (optional)</label>
+                                        <input type="text" id="sw-package-name" placeholder="Auto-generated if empty">
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="sw-create-multiboard" checked> Create Multi-Board Package
+                                            </label>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="sw-import-headless"> Run in headless mode
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-success" id="import-software-btn">
+                                            <i class="fas fa-upload"></i> Import Software Packages
+                                        </button>
+                                    </div>
+                                </form>
+                                
+                                <div id="sw-import-progress" class="progress-panel hidden" style="margin-top: 15px;">
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" id="sw-import-progress-bar" style="width: 0%"></div>
+                                    </div>
+                                    <p id="sw-import-progress-text" class="text-muted">Initializing...</p>
+                                </div>
+                                
+                                <div id="sw-import-results" class="results-panel hidden" style="margin-top: 15px;">
+                                    <div class="results-content"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Intents Tab (Intent & Profile Creation) -->
+                        <div id="intents-tab" class="tab-content">
+                            
+                            <!-- Mode Selector -->
+                            <div class="mode-selector" style="margin-bottom: 20px; display: flex; align-items: center; gap: 15px; padding: 15px; background: var(--bg-secondary); border-radius: 8px;">
+                                <label style="font-weight: 600; color: var(--text);">Select Operation:</label>
+                                <select id="intent-profile-mode" onchange="toggleIntentProfileMode()" style="padding: 8px 15px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; min-width: 200px;">
+                                    <option value="profiles">👤 Profile Creation</option>
+                                    <option value="intents">🎯 Intent Creation</option>
+                                </select>
+                                <span id="mode-description" style="color: var(--text-muted); font-size: 13px;">Create NTP, OAM, and Connector Port profiles</span>
+                            </div>
+                            
+                            <!-- ========================================== -->
+                            <!-- SECTION 1: INTENT CREATION -->
+                            <!-- ========================================== -->
+                            <div id="intent-creation-section" class="subsection" style="display: none; border: 2px solid var(--primary); border-radius: 12px; padding: 20px; background: linear-gradient(135deg, rgba(0,90,255,0.05) 0%, rgba(0,90,255,0.02) 100%);">>
+                                <h3 style="color: var(--primary); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                                    <i class="fas fa-project-diagram"></i> Intent Creation
+                                </h3>
+                                <div class="info-box">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <p><strong>3 Mandatory Intents:</strong> device-xx, device-config-xx, uplink-connection (where xx = sf/mf/fx/df based on device family). Fill in all details below and click Create to navigate and create the intent.</p>
+                                </div>
+
+                                <form id="intent-creation-form" class="form">
+                                    <!-- Section 1: Altiplano Connection -->
+                                    <div class="form-section" style="border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 15px;">
+                                        <h4 style="color: var(--text-muted); font-size: 13px; text-transform: uppercase; margin-bottom: 10px;">
+                                            <i class="fas fa-cloud"></i> Altiplano Connection
+                                        </h4>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="intent-create-alt-url">Altiplano URL *</label>
+                                                <input type="text" id="intent-create-alt-url" placeholder="https://10.131.211.24/nokia-altiplano-ac/" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="intent-create-username">Username *</label>
+                                                <input type="text" id="intent-create-username" placeholder="admin" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="intent-create-password">Password *</label>
+                                                <input type="password" id="intent-create-password" required>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Section 2: Intent Type Selection -->
+                                    <div class="form-section" style="border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 15px;">
+                                        <h4 style="color: var(--text-muted); font-size: 13px; text-transform: uppercase; margin-bottom: 10px;">
+                                            <i class="fas fa-crosshairs"></i> Intent Type
+                                        </h4>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="intent-device-type">Device Type *</label>
+                                                <select id="intent-device-type" required onchange="updateIntentShelfOptions(); updateIntentTypeFromDevice(); updateDeviceIntentFields();">
+                                                    <option value="">Select device type...</option>
+                                                    <optgroup label="FX Family">
+                                                        <option value="FANT-F" data-family="fx">FANT-F</option>
+                                                        <option value="FANT-G" data-family="fx">FANT-G</option>
+                                                        <option value="FANT-H" data-family="fx">FANT-H</option>
+                                                        <option value="FANT-M" data-family="fx">FANT-M</option>
+                                                    </optgroup>
+                                                    <optgroup label="MF Family">
+                                                        <option value="LANT-A" data-family="mf">LANT-A</option>
+                                                        <option value="LBNT-A" data-family="mf">LBNT-A</option>
+                                                        <option value="LMNT-A" data-family="mf">LMNT-A</option>
+                                                        <option value="LMNT-B" data-family="mf">LMNT-B</option>
+                                                        <option value="LMNT-C" data-family="mf">LMNT-C</option>
+                                                        <option value="LMNT-D" data-family="mf">LMNT-D</option>
+                                                    </optgroup>
+                                                    <optgroup label="SF Family">
+                                                        <option value="SFMB-A" data-family="sf">SFMB-A</option>
+                                                        <option value="SFMB-B" data-family="sf">SFMB-B</option>
+                                                    </optgroup>
+                                                    <optgroup label="DF Family">
+                                                        <option value="DFMB-C" data-family="df">DFMB-C</option>
+                                                    </optgroup>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="intent-shelf-type">Shelf Type *</label>
+                                                <select id="intent-shelf-type" required>
+                                                    <option value="">Select shelf type...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="intent-type-select">Intent Type *</label>
+                                                <select id="intent-type-select" required onchange="updateDeviceIntentFields();">
+                                                    <option value="">Select device type first...</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="intent-target-release">Target Release *</label>
+                                                <select id="intent-target-release" required>
+                                                    <option value="">Select release version...</option>
+                                                    <option value="2403">24.3 (2403)</option>
+                                                    <option value="2406">24.6 (2406)</option>
+                                                    <option value="2409">24.9 (2409)</option>
+                                                    <option value="2412">24.12 (2412)</option>
+                                                    <option value="2503">25.3 (2503)</option>
+                                                    <option value="2506">25.6 (2506)</option>
+                                                    <option value="2509">25.9 (2509)</option>
+                                                    <option value="2512">25.12 (2512)</option>
+                                                    <option value="2603">26.3 (2603)</option>
+                                                    <option value="2606">26.6 (2606)</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Section 3: Dynamic Intent Fields (based on intent type) -->
+                                    <!-- device-xx fields -->
+                                    <div id="device-intent-fields" class="form-section" style="display: none; border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 15px;">
+                                        <h4 style="color: var(--text-muted); font-size: 13px; text-transform: uppercase; margin-bottom: 10px;">
+                                            <i class="fas fa-server"></i> Device Details
+                                        </h4>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="device-intent-name">Device Name *</label>
+                                                <input type="text" id="device-intent-name" placeholder="e.g., nt-a-shelf1">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="device-intent-ip">IP Address *</label>
+                                                <input type="text" id="device-intent-ip" placeholder="e.g., 10.131.1.100">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="device-intent-version">Version *</label>
+                                                <select id="device-intent-version">
+                                                    <option value="">Select version...</option>
+                                                    <option value="24.3">24.3</option>
+                                                    <option value="24.6">24.6</option>
+                                                    <option value="24.9">24.9</option>
+                                                    <option value="24.12">24.12</option>
+                                                    <option value="25.3">25.3</option>
+                                                    <option value="25.6">25.6</option>
+                                                    <option value="25.9">25.9</option>
+                                                    <option value="25.12">25.12</option>
+                                                    <option value="26.3">26.3</option>
+                                                    <option value="26.6">26.6</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="device-intent-ihub-version">iHub Version *</label>
+                                                <select id="device-intent-ihub-version">
+                                                    <option value="">Select iHub version...</option>
+                                                    <option value="24.3">24.3</option>
+                                                    <option value="24.6">24.6</option>
+                                                    <option value="24.9">24.9</option>
+                                                    <option value="24.12">24.12</option>
+                                                    <option value="25.3">25.3</option>
+                                                    <option value="25.6">25.6</option>
+                                                    <option value="25.9">25.9</option>
+                                                    <option value="25.12">25.12</option>
+                                                    <option value="26.3">26.3</option>
+                                                    <option value="26.6">26.6</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="device-intent-fallback-oam">Fallback OAM Profile (optional)</label>
+                                            <input type="text" id="device-intent-fallback-oam" placeholder="e.g., my-oam-profile (created in Profile Creation)">
+                                            <small style="color: var(--text-muted);">Leave empty to use default OAM configuration</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- device-config-xx fields -->
+                                    <div id="device-config-fields" class="form-section" style="display: none; border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 15px;">
+                                        <h4 style="color: var(--text-muted); font-size: 13px; text-transform: uppercase; margin-bottom: 10px;">
+                                            <i class="fas fa-cog"></i> Device Config Details
+                                        </h4>
+                                        <div class="info-box" style="margin-bottom: 15px;">
+                                            <i class="fas fa-info-circle"></i>
+                                            <p>Configure device settings for a previously created device-xx intent. The device must exist in Altiplano.</p>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="device-config-device-name">Device Name * (from device-xx intent)</label>
+                                                <input type="text" id="device-config-device-name" placeholder="e.g., nt-a-shelf1 (must exist)">
+                                                <small style="color: var(--text-muted);">Enter the exact device name from the device-xx intent</small>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="device-config-ntp-profile">NTP Server Profile *</label>
+                                                <input type="text" id="device-config-ntp-profile" placeholder="e.g., my-ntp-profile">
+                                                <small style="color: var(--text-muted);">Profile created in Profile Creation section</small>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- uplink-connection fields -->
+                                    <div id="uplink-connection-fields" class="form-section" style="display: none; border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 15px;">
+                                        <h4 style="color: var(--text-muted); font-size: 13px; text-transform: uppercase; margin-bottom: 10px;">
+                                            <i class="fas fa-network-wired"></i> Uplink Connection Details
+                                        </h4>
+                                        <div class="info-box" style="margin-bottom: 15px;">
+                                            <i class="fas fa-info-circle"></i>
+                                            <p>Configure uplink connections for a device. The device must exist (device-xx intent created first). Connector Port Profile is optional but recommended for FX family devices.</p>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="uplink-device-name">Device Name * (from device-xx intent)</label>
+                                                <input type="text" id="uplink-device-name" placeholder="e.g., nt-a-shelf1 (must exist)">
+                                                <small style="color: var(--text-muted);">Enter the exact device name from the device-xx intent</small>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="uplink-connector-profile">Connector Port Profile (optional)</label>
+                                                <input type="text" id="uplink-connector-profile" placeholder="e.g., my-connector-profile">
+                                                <small style="color: var(--text-muted);">Profile created in Profile Creation section (FX family)</small>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Uplink Ports Section -->
+                                        <div style="margin-top: 15px; border: 1px solid var(--border); border-radius: 8px; padding: 15px;">
+                                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                                <label style="font-weight: 600;"><i class="fas fa-ethernet"></i> Uplink Ports *</label>
+                                                <button type="button" class="btn btn-secondary btn-sm" onclick="addUplinkPortRow()">
+                                                    <i class="fas fa-plus"></i> Add Port
+                                                </button>
+                                            </div>
+                                            <div id="uplink-ports-container">
+                                                <!-- Port rows will be added here dynamically -->
+                                                <div class="uplink-port-row" data-port-index="0" style="display: flex; gap: 10px; align-items: flex-end; margin-bottom: 10px; padding: 10px; background: var(--bg-secondary); border-radius: 6px;">
+                                                    <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                                                        <label style="font-size: 12px;">Port Name *</label>
+                                                        <input type="text" class="uplink-port-name" placeholder="e.g., 1/1/c1/1">
+                                                    </div>
+                                                    <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                                                        <label style="font-size: 12px;">L1 Profile (Speed) *</label>
+                                                        <select class="uplink-l1-profile">
+                                                            <option value="">Select L1 Profile...</option>
+                                                            <option value="25GE">25GE</option>
+                                                            <option value="10GE">10GE</option>
+                                                            <option value="1GE">1GE</option>
+                                                            <option value="100GE">100GE</option>
+                                                            <option value="40GE">40GE</option>
+                                                        </select>
+                                                    </div>
+                                                    <button type="button" class="btn btn-danger btn-sm" onclick="removeUplinkPortRow(this)" style="height: 38px;">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <small style="color: var(--text-muted);">Port names will be auto-populated from CTO configuration in the full workflow.</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Options -->
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="intent-headless"> Run in headless mode (no browser window)
+                                        </label>
+                                    </div>
+
+                                    <!-- Submit Button -->
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-primary btn-lg" id="intent-submit-btn" disabled>
+                                            <i class="fas fa-magic"></i> Create Intent
+                                        </button>
+                                        <span id="intent-submit-hint" style="margin-left: 10px; color: var(--text-muted); font-size: 13px;">Select an intent type to enable</span>
+                                    </div>
+                                </form>
+                                
+                                <!-- Progress Panel -->
+                                <div id="intent-progress-panel" class="progress-panel hidden" style="margin-top: 20px;">
+                                    <h4><i class="fas fa-spinner fa-spin"></i> <span id="intent-progress-title">Processing...</span></h4>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" id="intent-progress-bar" style="width: 0%"></div>
+                                    </div>
+                                    <p class="progress-text" id="intent-progress-text">Initializing...</p>
+                                </div>
+                                
+                                <!-- Result Panel with Summary and Steps Table -->
+                                <div id="intent-result" class="result-box" style="display: none; margin-top: 15px;"></div>
+                                
+                                <!-- Intent Creation Results Table -->
+                                <div id="intent-results-table" class="results-panel" style="display: none; margin-top: 20px; border: 1px solid var(--border); border-radius: 8px; padding: 15px;">
+                                    <h4 style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                                        <i class="fas fa-list-check"></i> Intent Creation Steps
+                                    </h4>
+                                    <table class="results-table" style="width: 100%; border-collapse: collapse;">
+                                        <thead>
+                                            <tr style="background: var(--bg-secondary);">
+                                                <th style="padding: 10px; text-align: left; border-bottom: 2px solid var(--border);">#</th>
+                                                <th style="padding: 10px; text-align: left; border-bottom: 2px solid var(--border);">Step</th>
+                                                <th style="padding: 10px; text-align: center; border-bottom: 2px solid var(--border);">Status</th>
+                                                <th style="padding: 10px; text-align: left; border-bottom: 2px solid var(--border);">Message</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="intent-steps-tbody">
+                                            <!-- Steps will be populated dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <!-- Intent Creation Details (Collapsible) -->
+                                <div id="intent-details-section" class="details-panel" style="display: none; margin-top: 15px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;">
+                                    <div class="details-header" style="padding: 12px 15px; background: var(--bg-secondary); cursor: pointer; display: flex; align-items: center; justify-content: space-between;" onclick="toggleIntentDetails()">
+                                        <span style="font-weight: 600;"><i class="fas fa-info-circle"></i> Details</span>
+                                        <i class="fas fa-chevron-down" id="intent-details-toggle-icon"></i>
+                                    </div>
+                                    <div id="intent-details-content" style="display: none; padding: 15px;">
+                                        <pre id="intent-details-json" style="background: var(--bg); padding: 15px; border-radius: 6px; overflow-x: auto; font-size: 13px; margin: 0;"></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ========================================== -->
+                            <!-- SECTION 2: PROFILE CREATION -->
+                            <!-- ========================================== -->
+                            <div id="profile-creation-section" class="subsection" style="border: 2px solid var(--success); border-radius: 12px; padding: 20px; background: linear-gradient(135deg, rgba(40,167,69,0.05) 0%, rgba(40,167,69,0.02) 100%);">
+                                <h3 style="color: var(--success); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                                    <i class="fas fa-user-cog"></i> Profile Creation
+                                </h3>
+                                <div class="info-box">
+                                    <i class="fas fa-info-circle"></i>
+                                    <p>Create and associate mandatory profiles for device configuration. NTP Server Profile and Device OAM Connectivity Account Profile are required for all devices. Connector Port Profile is required for QSFP-capable devices.</p>
+                                </div>
+
+                                <form id="intents-form" class="form">
+                                <div class="form-group">
+                                    <label for="intent-alt-url">Altiplano URL *</label>
+                                    <input type="text" id="intent-alt-url" placeholder="https://altiplano.example.com" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="intent-username">Username *</label>
+                                        <input type="text" id="intent-username" placeholder="Altiplano username" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="intent-password">Password *</label>
+                                        <input type="password" id="intent-password" placeholder="Altiplano password" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profile-device-type">Device Type *</label>
+                                        <select id="profile-device-type" required onchange="updateProfileShelfOptions()">
+                                            <option value="">Select device type...</option>
+                                            <optgroup label="FX Family">
+                                                <option value="FANT-F">FANT-F</option>
+                                                <option value="FANT-G">FANT-G</option>
+                                                <option value="FANT-H">FANT-H</option>
+                                                <option value="FANT-M">FANT-M</option>
+                                            </optgroup>
+                                            <optgroup label="MF Family">
+                                                <option value="LANT-A">LANT-A</option>
+                                                <option value="LBNT-A">LBNT-A</option>
+                                                <option value="LMNT-A">LMNT-A</option>
+                                                <option value="LMNT-B">LMNT-B</option>
+                                                <option value="LMNT-C">LMNT-C</option>
+                                                <option value="LMNT-D">LMNT-D</option>
+                                            </optgroup>
+                                            <optgroup label="SF Family">
+                                                <option value="SFMB-A">SFMB-A</option>
+                                                <option value="SFMB-B">SFMB-B</option>
+                                            </optgroup>
+                                            <optgroup label="DF Family">
+                                                <option value="DFMB-C">DFMB-C</option>
+                                            </optgroup>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-shelf-type">Shelf Type *</label>
+                                        <select id="profile-shelf-type" required>
+                                            <option value="">Select shelf type...</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="profile-section" style="margin-top: 20px; border: 1px solid var(--border); border-radius: 8px; padding: 15px;">
+                                    <label class="toggle-label" style="margin-bottom: 15px; background: var(--bg-secondary);">
+                                        <i class="fas fa-clock" style="color: var(--primary);"></i>
+                                        <span class="toggle-text">NTP Server Profile</span>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="create-ntp-profile" checked onchange="toggleProfileSection('ntp')">
+                                            <span class="toggle-slider"></span>
+                                        </div>
+                                    </label>
+                                    <div id="ntp-profile-config">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="ntp-server-address">NTP Server Address *</label>
+                                                <input type="text" id="ntp-server-address" placeholder="e.g., 10.131.211.254">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="ntp-server-port">NTP Server Port</label>
+                                                <input type="number" id="ntp-server-port" placeholder="123" value="123">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="profile-section" style="margin-top: 15px; border: 1px solid var(--border); border-radius: 8px; padding: 15px;">
+                                    <label class="toggle-label" style="margin-bottom: 15px; background: var(--bg-secondary);">
+                                        <i class="fas fa-ethernet" style="color: var(--primary);"></i>
+                                        <span class="toggle-text">Connector Port Profile</span>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="create-connector-profile" checked onchange="toggleProfileSection('connector')">
+                                            <span class="toggle-slider"></span>
+                                        </div>
+                                    </label>
+                                    <div id="connector-profile-config">
+                                        <div class="info-box" style="margin-bottom: 10px;">
+                                            <i class="fas fa-info-circle"></i>
+                                            <p>Configure QSFP ports with breakout modes, RS FEC, and TCA monitoring. Each port can have a different configuration.</p>
+                                        </div>
+                                        
+                                        <div id="qsfp-port-configs" style="margin-bottom: 15px;">
+                                            <p style="color: var(--text-muted); font-style: italic;">Select a device type to configure QSFP ports</p>
+                                        </div>
+                                        
+                                        <button type="button" id="add-qsfp-port-btn" class="btn btn-secondary" style="display: none;" onclick="addQsfpPortConfig()">
+                                            <i class="fas fa-plus"></i> Add Port Configuration
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="profile-section" style="margin-top: 15px; border: 1px solid var(--border); border-radius: 8px; padding: 15px;">
+                                    <label class="toggle-label" style="margin-bottom: 15px; background: var(--bg-secondary);">
+                                        <i class="fas fa-user-cog" style="color: var(--primary);"></i>
+                                        <span class="toggle-text">Device OAM Connectivity Account Profile</span>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="create-oam-profile" checked onchange="toggleProfileSection('oam')">
+                                            <span class="toggle-slider"></span>
+                                        </div>
+                                    </label>
+                                    <div id="oam-profile-config">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="oam-profile-name">Profile Name *</label>
+                                                <input type="text" id="oam-profile-name" placeholder="Profile name" value="nokia-fallback">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="oam-username">OAM Username *</label>
+                                                <input type="text" id="oam-username" placeholder="Device OAM username">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="oam-password">OAM Password *</label>
+                                                <input type="password" id="oam-password" placeholder="Device OAM password">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-top: 15px;">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="profile-headless"> Run in headless mode (no browser window)
+                                    </label>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-cogs"></i> Create Profiles & Associate
+                                    </button>
+                                </div>
+                            </form>
+                            </div> <!-- End Profile Creation Section -->
+                        </div>
+
+                        <!-- Upgrade Tab -->
+                        <div id="upgrade-tab" class="tab-content">
+                            <form id="upgrade-form" class="form">
+                                <div class="form-group">
+                                    <label for="upgrade-alt-url">Altiplano URL *</label>
+                                    <input type="text" id="upgrade-alt-url" placeholder="https://altiplano.example.com" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="upgrade-username">Username *</label>
+                                        <input type="text" id="upgrade-username" placeholder="Altiplano username" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="upgrade-password">Password *</label>
+                                        <input type="password" id="upgrade-password" placeholder="Altiplano password" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="upgrade-device-id">Device ID *</label>
+                                    <input type="text" id="upgrade-device-id" placeholder="Device identifier in Altiplano" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="upgrade-version">Target Version *</label>
+                                    <input type="text" id="upgrade-version" placeholder="e.g., 23.3.R1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="backup-config" checked> Backup configuration before upgrade
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="reboot-after" checked> Reboot after upgrade
+                                    </label>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-arrow-up"></i> Start Upgrade
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div id="altiplano-results" class="results-panel hidden">
+                            <h3>Results</h3>
+                            <div class="results-content"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Full Workflow Section -->
+                <section id="workflow" class="section">
+                    <div class="section-card">
+                        <h2><i class="fas fa-tasks"></i> Full Turn-up Workflow</h2>
+                        <p class="section-description">Execute the complete device turn-up procedure</p>
+
+                        <div class="workflow-steps">
+                            <div class="workflow-step" data-step="prechecks">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Prechecks</h4>
+                                    <p>Verify device reachability and accessibility</p>
+                                </div>
+                                <div class="step-status"><i class="fas fa-circle"></i></div>
+                            </div>
+                            <div class="workflow-step" data-step="factory_image">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Factory Image</h4>
+                                    <p>Download source image to device</p>
+                                </div>
+                                <div class="step-status"><i class="fas fa-circle"></i></div>
+                            </div>
+                            <div class="workflow-step" data-step="apply_cto">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>CTO Configuration</h4>
+                                    <p>Apply topology-based configuration</p>
+                                </div>
+                                <div class="step-status"><i class="fas fa-circle"></i></div>
+                            </div>
+                            <div class="workflow-step" data-step="download_artifacts">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Download Artifacts</h4>
+                                    <p>Get device-extensions from Altiplano</p>
+                                </div>
+                                <div class="step-status"><i class="fas fa-circle"></i></div>
+                            </div>
+                            <div class="workflow-step" data-step="create_intent_profile">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <h4>Intent & Profile</h4>
+                                    <p>Create intent and profile in Altiplano</p>
+                                </div>
+                                <div class="step-status"><i class="fas fa-circle"></i></div>
+                            </div>
+                            <div class="workflow-step" data-step="software_upgrade">
+                                <div class="step-number">6</div>
+                                <div class="step-content">
+                                    <h4>Software Upgrade</h4>
+                                    <p>Upgrade device via Altiplano</p>
+                                </div>
+                                <div class="step-status"><i class="fas fa-circle"></i></div>
+                            </div>
+                        </div>
+
+                        <form id="workflow-form" class="form">
+                            <h3>Workflow Configuration</h3>
+                            
+                            <fieldset>
+                                <legend>Device Credentials</legend>
+                                <div class="form-group">
+                                    <label for="wf-device-ip">Device IP *</label>
+                                    <input type="text" id="wf-device-ip" placeholder="e.g., 192.168.1.100" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="wf-username">Username *</label>
+                                        <input type="text" id="wf-username" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="wf-password">Password *</label>
+                                        <input type="password" id="wf-password" required>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Factory Image (Optional)</legend>
+                                <div class="form-group">
+                                    <label for="wf-image-url">Image URL</label>
+                                    <input type="text" id="wf-image-url" placeholder="ftp://server/image.tim">
+                                </div>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>CTO Configuration</legend>
+                                <div class="form-group">
+                                    <label for="wf-topology">Topology *</label>
+                                    <select id="wf-topology" required>
+                                        <option value="standalone">Standalone</option>
+                                        <option value="ring">Ring Topology</option>
+                                        <option value="mesh">Mesh Topology</option>
+                                        <option value="dual_homing">Dual Homing</option>
+                                        <option value="lag_hierarchy">LAG Hierarchy</option>
+                                    </select>
+                                </div>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Altiplano Settings (Optional)</legend>
+                                <div class="form-group">
+                                    <label for="wf-altiplano-url">Altiplano URL</label>
+                                    <input type="text" id="wf-altiplano-url" placeholder="https://altiplano.example.com">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="wf-alt-username">Altiplano Username</label>
+                                        <input type="text" id="wf-alt-username">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="wf-alt-password">Altiplano Password</label>
+                                        <input type="password" id="wf-alt-password">
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="continue-on-failure"> Continue on failure
+                                </label>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-rocket"></i> Execute Workflow
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="workflow-results" class="results-panel hidden">
+                            <h3>Workflow Results</h3>
+                            <div class="results-content"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Job History Section -->
+                <section id="jobs" class="section">
+                    <div class="section-card">
+                        <h2><i class="fas fa-history"></i> Job History & Progress</h2>
+                        <p class="section-description">View current and recent background jobs</p>
+
+                        <div class="jobs-controls">
+                            <button type="button" id="refresh-jobs-btn" class="btn btn-secondary">
+                                <i class="fas fa-sync"></i> Refresh
+                            </button>
+                            <label class="toggle-label" style="padding: 8px 12px; margin-left: 15px;">
+                                <span class="toggle-text" style="font-size: 0.9rem;">Auto-refresh</span>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="auto-refresh-jobs" checked>
+                                    <span class="toggle-slider"></span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Running Jobs -->
+                        <div class="jobs-section">
+                            <h3><i class="fas fa-spinner fa-spin"></i> Running Jobs</h3>
+                            <div id="running-jobs-list" class="jobs-list">
+                                <p class="no-jobs-message">No running jobs</p>
+                            </div>
+                        </div>
+
+                        <!-- Recent Jobs (max 3) -->
+                        <div class="jobs-section">
+                            <h3><i class="fas fa-clock"></i> Recent Jobs (Last 3)</h3>
+                            <div id="recent-jobs-list" class="jobs-list">
+                                <p class="no-jobs-message">No recent jobs</p>
+                            </div>
+                        </div>
+
+                        <!-- Job Details Panel -->
+                        <div id="job-details-panel" class="job-details-panel hidden">
+                            <div class="job-details-header">
+                                <h3><i class="fas fa-info-circle"></i> Job Details</h3>
+                                <button type="button" class="btn-close" onclick="hideJobDetails()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div id="job-details-content" class="job-details-content">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings" class="section">
+                    <div class="section-card">
+                        <h2><i class="fas fa-gear"></i> Settings</h2>
+                        <p class="section-description">Configure IGNITE default settings</p>
+
+                        <form id="settings-form" class="form">
+                            <fieldset>
+                                <legend>Device Defaults</legend>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="settings-ssh-port">Default SSH Port</label>
+                                        <input type="number" id="settings-ssh-port" value="22">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="settings-ssh-timeout">SSH Timeout (seconds)</label>
+                                        <input type="number" id="settings-ssh-timeout" value="30">
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Factory Image</legend>
+                                <div class="form-group">
+                                    <label for="settings-default-dest">Default Destination Path</label>
+                                    <input type="text" id="settings-default-dest" value="/cf3/images/">
+                                </div>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Altiplano</legend>
+                                <div class="form-group">
+                                    <label for="settings-altiplano-url">Default Altiplano URL</label>
+                                    <input type="text" id="settings-altiplano-url" placeholder="https://altiplano.example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="settings-artifact-path">Default Artifact Path</label>
+                                    <input type="text" id="settings-artifact-path" value="/opt/altiplano/artifacts/">
+                                </div>
+                            </fieldset>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="loadSettings()">
+                                    <i class="fas fa-refresh"></i> Reset to Saved
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Save Settings
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <p id="loading-message">Processing...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

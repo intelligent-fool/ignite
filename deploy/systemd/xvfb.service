@@ -1,0 +1,19 @@
+[Unit]
+Description=X Virtual Frame Buffer Service
+Documentation=man:Xvfb(1)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/Xvfb :99 -screen 0 1920x1080x24 -ac +extension GLX +render -noreset
+Restart=always
+RestartSec=3
+
+# Run as root (required for display server)
+User=root
+
+# Resource limits
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,31 @@
+{
+  "name": "Dual Homing",
+  "description": "Dual-homed configuration with primary/secondary uplinks",
+  "version": "1.0",
+  "base_config": {
+    "system_name": "IHUB-DH",
+    "primary_uplink": "1/1/1",
+    "secondary_uplink": "1/1/2",
+    "ospf_area": "0.0.0.0",
+    "router_id": "10.0.0.1"
+  },
+  "commands": [
+    "configure global",
+    "system name \"{system_name}\"",
+    "router router-id {router_id}",
+    "router ospf area {ospf_area}",
+    "router ospf interface {primary_uplink}",
+    "router ospf interface {primary_uplink} area {ospf_area}",
+    "router ospf interface {primary_uplink} admin-state enable",
+    "router ospf interface {secondary_uplink}",
+    "router ospf interface {secondary_uplink} area {ospf_area}",
+    "router ospf interface {secondary_uplink} admin-state enable",
+    "router ospf admin-state enable",
+    "commit",
+    "exit all"
+  ],
+  "validations": [
+    "show router ospf neighbor",
+    "show router ospf interface"
+  ]
+}

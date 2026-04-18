@@ -1,0 +1,40 @@
+{
+  "application": {
+    "name": "IGNITE",
+    "version": "1.0.0",
+    "debug": true
+  },
+  "device_defaults": {
+    "ssh_port": 22,
+    "ssh_timeout": 30,
+    "ping_timeout": 5,
+    "ping_count": 3
+  },
+  "factory_image": {
+    "default_paths": {
+      "IHUB": "/cf3/images/",
+      "LANT-A": "/cf3/images/"
+    },
+    "download_servers": []
+  },
+  "altiplano": {
+    "default_url": "",
+    "artifact_base_path": "/opt/altiplano/artifacts/",
+    "supported_device_types": [
+      "IHUB",
+      "LANT-A",
+      "LANT-B"
+    ],
+    "selenium_timeout": 60,
+    "headless_mode": true
+  },
+  "topologies": {
+    "available": [
+      "standalone",
+      "ring",
+      "mesh",
+      "dual_homing",
+      "lag_hierarchy"
+    ]
+  }
+}

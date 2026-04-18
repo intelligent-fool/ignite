@@ -1,0 +1,3 @@
+"""
+IGNITE Configuration
+"""

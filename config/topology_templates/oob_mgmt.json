@@ -1,0 +1,58 @@
+{
+  "name": "OOB Management",
+  "description": "Out-of-Band management configuration - device managed directly via OOB port (1/2/1)",
+  "version": "1.0",
+  "topology_type": "oob",
+  "management_mode": "outband",
+  "required_fields": [
+    "static_route",
+    "interface_gateway_ip",
+    "mgmt_interface_name",
+    "mgmt_interface_ip",
+    "prefix_length",
+    "mgmt_vlan_id",
+    "mgmt_service_name"
+  ],
+  "optional_fields": [],
+  "field_descriptions": {
+    "static_route": "Destination network/prefix (e.g., 0.0.0.0/0)",
+    "interface_gateway_ip": "Next-hop gateway IP for mgmt interface",
+    "mgmt_interface_name": "Device management interface name (e.g., outband-mgmt-itf)",
+    "mgmt_interface_ip": "Device management interface IP address",
+    "prefix_length": "Routing prefix length (e.g., 24)",
+    "mgmt_vlan_id": "VLAN ID for management broadcast domain (e.g., 100)",
+    "mgmt_service_name": "Service name for mgmt VPLS configuration"
+  },
+  "default_values": {
+    "mgmt_interface_name": "outband-mgmt-itf",
+    "prefix_length": "24"
+  },
+  "cleanup_commands": [
+    "configure delete lag 1",
+    "configure delete service vpls 4093",
+    "configure delete service ies \"2\" interface \"mgmt_ztp\"",
+    "configure system delete dhcpv4-client",
+    "configure system delete dhcpv6-client",
+    "configure system delete call-home"
+  ],
+  "config_commands": [
+    "configure port 1/2/1 admin-state enable",
+    "configure port 1/5/1 admin-state enable",
+    "configure router \"Base\" static-routes route {static_route} route-type unicast next-hop \"{interface_gateway_ip}\" admin-state enable",
+    "configure service ies \"2\" customer 1",
+    "configure service ies \"2\" interface {mgmt_interface_name} admin-state enable ipv4 primary address {mgmt_interface_ip} prefix-length {prefix_length}",
+    "configure service ies \"2\" interface {mgmt_interface_name} sap 1/5/1:{mgmt_vlan_id} admin-state enable",
+    "configure service vpls \"{mgmt_service_name}\" v-vpls true vlan {mgmt_vlan_id} customer \"1\" admin-state enable",
+    "configure service vpls \"{mgmt_service_name}\" sap 1/2/1:{mgmt_vlan_id} admin-state enable",
+    "configure system security management allow-ssh true"
+  ],
+  "example_values": {
+    "static_route": "0.0.0.0/0",
+    "interface_gateway_ip": "135.249.102.1",
+    "mgmt_interface_name": "outband-mgmt-itf",
+    "mgmt_interface_ip": "135.249.102.245",
+    "prefix_length": "24",
+    "mgmt_vlan_id": "100",
+    "mgmt_service_name": "100"
+  }
+}

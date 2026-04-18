@@ -1,0 +1,211 @@
+{
+  "application": {
+    "name": "IGNITE",
+    "full_name": "Intelligent Gateway Network Initialization and Turn-up Engine",
+    "version": "1.0.0",
+    "debug": true
+  },
+  "device_defaults": {
+    "ssh_port": 22,
+    "ssh_timeout": 30,
+    "ping_timeout": 5,
+    "ping_count": 3,
+    "command_timeout": 300
+  },
+  "factory_image": {
+    "description": "The software package preloaded in a board before shipping to customer",
+    "default_destination": "/cf3/images/",
+    "download_servers": [
+      {
+        "name": "Primary FTP Server",
+        "protocol": "ftp",
+        "host": "ftp.example.com",
+        "path": "/releases/factory/"
+      },
+      {
+        "name": "Backup SFTP Server",
+        "protocol": "sftp",
+        "host": "sftp.example.com",
+        "path": "/factory-images/"
+      }
+    ],
+    "supported_extensions": [".tim", ".img", ".bin"],
+    "device_paths": {
+      "IHUB": "/cf3/images/",
+      "LANT-A": "/cf3/images/",
+      "LANT-B": "/cf3/images/"
+    }
+  },
+  "cto_configuration": {
+    "description": "Config-To-Order initial configurations based on deployment topology",
+    "topologies": {
+      "standalone": {
+        "name": "Standalone",
+        "description": "Single device standalone configuration",
+        "template_file": "standalone.json",
+        "required_params": ["system_name", "mgmt_ip"]
+      },
+      "ring": {
+        "name": "Ring Topology",
+        "description": "Ethernet ring protection topology",
+        "template_file": "ring.json",
+        "required_params": ["system_name", "ring_id", "ring_port0", "ring_port1"]
+      },
+      "mesh": {
+        "name": "Mesh Topology",
+        "description": "Full mesh connectivity",
+        "template_file": "mesh.json",
+        "required_params": ["system_name", "mesh_ports"]
+      },
+      "dual_homing": {
+        "name": "Dual Homing",
+        "description": "Dual-homed with primary/secondary uplinks",
+        "template_file": "dual_homing.json",
+        "required_params": ["system_name", "primary_uplink", "secondary_uplink"]
+      },
+      "lag_hierarchy": {
+        "name": "LAG Hierarchy",
+        "description": "Hierarchical LAG configuration",
+        "template_file": "lag_hierarchy.json",
+        "required_params": ["system_name", "lag_id", "member_ports"]
+      }
+    }
+  },
+  "altiplano": {
+    "description": "Network Management System for device provisioning",
+    "default_url": "https://altiplano.example.com",
+    "api_version": "v1",
+    "artifacts": {
+      "description": "Device-extensions and blueprints from SW package for device config and AC sync",
+      "base_path": "/opt/altiplano/artifacts/",
+      "artifact_types": ["device-extension", "blueprint", "intent-type"],
+      "auto_discover": true
+    },
+    "intents": {
+      "description": "Intent Types provide expressive model and operational control with device-specific abstractions",
+      "supported_types": [
+        "device-onboarding",
+        "interface-provisioning",
+        "service-provisioning",
+        "qos-profile",
+        "security-profile"
+      ]
+    },
+    "selenium_config": {
+      "headless_mode": true,
+      "browser": "chrome",
+      "timeout": 60,
+      "screenshot_on_error": true,
+      "screenshot_path": "/tmp/ignite_screenshots/"
+    },
+    "supported_device_types": ["IHUB", "LANT-A", "LANT-B", "LANT-C"]
+  },
+  "gici": {
+    "description": "Debug console (GICI) configuration for fallback when device is not reachable",
+    "enabled": true,
+    "console_types": {
+      "telnet": {
+        "description": "Terminal server based console access",
+        "default_username": "admin",
+        "default_password": "FNBBNchenn@!",
+        "default_port": 23
+      },
+      "rpi": {
+        "description": "Raspberry Pi based serial console access",
+        "default_username": "pi",
+        "default_password": "FNBBNchenn@!",
+        "default_ssh_port": 22
+      }
+    },
+    "gici_types": {
+      "nt-a-core0": {
+        "description": "NT-A Core0 - Linux shell for checking builds and active build",
+        "shell_type": "linux",
+        "default_username": "root",
+        "default_password": "2x2=4",
+        "capabilities": ["check_builds", "check_active_build", "check_system_status"]
+      },
+      "nt-a-core1": {
+        "description": "NT-A Core1 - IHUB MD-CLI for checking management configuration",
+        "shell_type": "ihub_cli",
+        "default_username": "admin",
+        "default_password": "admin",
+        "capabilities": ["check_management_config", "check_interfaces", "debug_reachability"]
+      },
+      "nt-b-core0": {
+        "description": "NT-B Core0 - Linux shell for checking builds and active build",
+        "shell_type": "linux",
+        "default_username": "root",
+        "default_password": "2x2=4",
+        "capabilities": ["check_builds", "check_active_build", "check_system_status"]
+      },
+      "nt-b-core1": {
+        "description": "NT-B Core1 - IHUB MD-CLI for checking management configuration",
+        "shell_type": "ihub_cli",
+        "default_username": "admin",
+        "default_password": "admin",
+        "capabilities": ["check_management_config", "check_interfaces", "debug_reachability"]
+      }
+    },
+    "telnet_line_mapping": {
+      "nt-a-core0": {"line": 3, "description": "NT-A Core0 Linux"},
+      "nt-a-core1": {"line": 2, "description": "NT-A Core1 CLI"},
+      "nt-b-core0": {"line": 5, "description": "NT-B Core0 Linux"},
+      "nt-b-core1": {"line": 4, "description": "NT-B Core1 CLI"}
+    }
+  },
+  "workflow": {
+    "default_steps": [
+      {
+        "id": "prechecks",
+        "name": "Device Prechecks",
+        "description": "Verify device reachability and accessibility",
+        "required": true,
+        "order": 1
+      },
+      {
+        "id": "software_management",
+        "name": "Software Management",
+        "description": "Check current version, optionally prepare with different software",
+        "required": false,
+        "order": 2,
+        "notes": "Target software upgrade is optional if using Altiplano (Altiplano handles upgrades)"
+      },
+      {
+        "id": "apply_cto",
+        "name": "Apply CTO Configuration",
+        "description": "Apply initial config based on deployment topology",
+        "required": true,
+        "order": 3
+      },
+      {
+        "id": "download_artifacts",
+        "name": "Download Artifacts",
+        "description": "Download device-extensions and blueprints from Altiplano",
+        "required": false,
+        "order": 4
+      },
+      {
+        "id": "create_intent_profile",
+        "name": "Create Intent & Profile",
+        "description": "Create intents and profiles in Altiplano",
+        "required": false,
+        "order": 5
+      },
+      {
+        "id": "software_upgrade",
+        "name": "Software Upgrade (Altiplano)",
+        "description": "Perform software upgrade via Altiplano GUI (handled by Altiplano, not this tool)",
+        "required": false,
+        "order": 6,
+        "notes": "When using Altiplano, upgrades are done through Altiplano GUI after onboarding"
+      }
+    ]
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "/var/log/ignite/ignite.log",
+    "max_size_mb": 100,
+    "backup_count": 5
+  }
+}

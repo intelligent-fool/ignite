@@ -1,0 +1,114 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ignite-turnup"
+version = "1.2.0"
+description = "IGNITE - Intelligent Gateway Network Initialization and Turn-up Engine for Nokia Lightspan devices"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "FNBB Chennai Automation Team", email = "automation@nokia.com"}
+]
+keywords = [
+    "nokia",
+    "lightspan",
+    "network-automation",
+    "device-provisioning",
+    "altiplano",
+    "turn-up"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "Framework :: Flask",
+    "Intended Audience :: Telecommunications Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Networking",
+    "Topic :: System :: Systems Administration",
+]
+
+dependencies = [
+    "flask>=2.0.0",
+    "flask-cors>=3.0.0",
+    "paramiko>=3.0.0",
+    "selenium>=4.0.0",
+    "requests>=2.28.0",
+    "webdriver-manager>=4.0.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+    "pre-commit>=3.0.0",
+]
+build = [
+    "pyinstaller>=5.0.0",
+]
+
+[project.scripts]
+ignite = "backend.app:main"
+ignite-server = "backend.app:main"
+
+[project.urls]
+Homepage = "https://github.com/nokia/ignite"
+Documentation = "https://github.com/nokia/ignite#readme"
+Repository = "https://github.com/nokia/ignite.git"
+Issues = "https://github.com/nokia/ignite/issues"
+Changelog = "https://github.com/nokia/ignite/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["backend", "backend.modules", "backend.config"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+"*" = [
+    "*.html",
+    "*.css",
+    "*.js",
+    "*.json",
+    "*.yaml",
+    "*.yml",
+    "*.md",
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+    | \.venv
+    | venv
+    | build
+    | dist
+    | __pycache__
+)/
+'''
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --cov=backend --cov-report=html"
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

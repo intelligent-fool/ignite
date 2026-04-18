@@ -1,0 +1,143 @@
+# ============================
+# IGNITE .gitignore
+# ============================
+
+# -----------------
+# Python
+# -----------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# -----------------
+# IDE / Editors
+# -----------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# -----------------
+# OS Files
+# -----------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# -----------------
+# Build outputs
+# -----------------
+dist/
+build/
+*.spec
+*.exe
+*.msi
+
+# -----------------
+# Test & Coverage
+# -----------------
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# -----------------
+# Logs
+# -----------------
+*.log
+logs/
+*.log.*
+
+# -----------------
+# IGNITE-specific (Generated/Temporary)
+# -----------------
+
+# Job outputs (regenerated at runtime)
+job_outputs/
+
+# Debug outputs (GICI sessions, screenshots)
+debug_outputs/
+backend/debug_outputs/
+
+# Downloaded artifacts (large files, should be re-downloaded)
+backend/artifacts/
+artifacts/
+
+# Screenshots from Selenium
+screenshots/
+*.png
+
+# Test artifacts
+test_artifacts/
+backend/test_artifacts/
+
+# Local config overrides
+config/local_*.json
+.env
+.env.local
+.env.*.local
+
+# -----------------
+# Windows build files
+# -----------------
+build.bat
+build_exe.py
+requirements-dev.txt
+
+# -----------------
+# Secrets (never commit these!)
+# -----------------
+**/secrets/
+**/credentials/
+*.pem
+*.key
+*.crt
+id_rsa*
+*.p12
+
+# -----------------
+# Keep these directories (use .gitkeep)
+# -----------------
+!job_outputs/.gitkeep
+!debug_outputs/.gitkeep
+!backend/artifacts/.gitkeep

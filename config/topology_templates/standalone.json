@@ -1,0 +1,24 @@
+{
+  "name": "Standalone",
+  "description": "Single device standalone configuration",
+  "version": "1.0",
+  "base_config": {
+    "system_name": "IHUB-STANDALONE",
+    "management_interface": "mgmt",
+    "routing_protocol": "static",
+    "mgmt_ip": "192.168.1.1",
+    "mgmt_mask": "24"
+  },
+  "commands": [
+    "configure global",
+    "system name \"{system_name}\"",
+    "router interface \"{management_interface}\" address {mgmt_ip}/{mgmt_mask}",
+    "router static-route-entry 0.0.0.0/0 next-hop ip-address {default_gateway}",
+    "commit",
+    "exit all"
+  ],
+  "validations": [
+    "show system information",
+    "show router interface"
+  ]
+}

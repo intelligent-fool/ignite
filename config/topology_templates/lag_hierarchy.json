@@ -1,0 +1,27 @@
+{
+  "name": "LAG Hierarchy",
+  "description": "Hierarchical LAG configuration",
+  "version": "1.0",
+  "base_config": {
+    "system_name": "IHUB-LAG",
+    "lag_id": 1,
+    "member_ports": "1/1/1,1/1/2",
+    "lag_mode": "lacp",
+    "lag_admin_key": 1
+  },
+  "commands": [
+    "configure global",
+    "system name \"{system_name}\"",
+    "lag {lag_id}",
+    "lag {lag_id} mode {lag_mode}",
+    "lag {lag_id} admin-key {lag_admin_key}",
+    "lag {lag_id} port {member_ports}",
+    "lag {lag_id} admin-state enable",
+    "commit",
+    "exit all"
+  ],
+  "validations": [
+    "show lag",
+    "show lag {lag_id} detail"
+  ]
+}
